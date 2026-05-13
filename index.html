@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Acuerdo de Participación — Servicio de Salud UV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:     #0b1f35;
+    --blue:     #005a8d;
+    --blue-mid: #0072b1;
+    --sky:      #4db8e8;
+    --sky-pale: #e8f6fd;
+    --mint:     #cdf2ea;
+    --cream:    #f8f5f0;
+    --stone:    #e6e1d8;
+    --warm:     #faf9f6;
+    --text:     #1a2e3d;
+    --muted:    #5e7789;
+    --border:   #d0dde6;
+    --danger:   #bf3a2b;
+    --success:  #1a7a4a;
+    --radius:   14px;
+    --shadow:   0 2px 20px rgba(11,31,53,.08), 0 1px 4px rgba(11,31,53,.05);
+    --shadow-lg: 0 8px 40px rgba(11,31,53,.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 10% -10%, rgba(77,184,232,.13) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 110%, rgba(0,90,141,.09) 0%, transparent 60%);
+  }
+
+  /* ── Layout ── */
+  .container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px 16px 100px;
+  }
+
+  /* ── Form header card (Google Forms style) ── */
+  .form-header-card {
+    background: #fff;
+    border-radius: var(--radius) var(--radius) 0 0;
+    border: 1px solid var(--stone);
+    border-bottom: none;
+    padding: 28px 32px 24px;
+    margin-bottom: 0;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp .5s ease backwards;
+  }
+  .form-header-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 8px;
+    background: linear-gradient(90deg, var(--sky) 0%, var(--blue-mid) 50%, var(--navy) 100%);
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .form-header-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem;
+    color: var(--navy);
+    font-weight: 600;
+    margin-top: 4px;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .form-header-card p {
+    font-size: .83rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .form-header-card .required-note {
+    font-size: .75rem;
+    color: var(--muted);
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--stone);
+  }
+  .form-header-card .required-note span { color: var(--danger); }
+
+
+
+  /* ── Card ── */
+  .card {
+    background: #fff;
+    border-radius: 0;
+    border: 1px solid var(--stone);
+    border-top: none;
+    padding: 28px 32px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    animation: fadeUp .5s ease backwards;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:last-of-type,
+  .card.card-last {
+    border-radius: 0 0 var(--radius) var(--radius);
+  }
+  /* Section cards (not the header) get their own card style */
+  .section-card {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--stone);
+    padding: 28px 32px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    animation: fadeUp .5s ease backwards;
+    position: relative;
+    overflow: hidden;
+  }
+  .section-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sky) 0%, var(--blue) 100%);
+    opacity: 0;
+    transition: opacity .3s;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  .section-card:focus-within::before { opacity: 1; }
+  .section-card:nth-child(1) { animation-delay: .1s; }
+  .section-card:nth-child(2) { animation-delay: .2s; }
+  .section-card:nth-child(3) { animation-delay: .3s; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--stone);
+  }
+  .card-icon {
+    width: 38px; height: 38px;
+    background: var(--sky-pale);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .card-subtitle {
+    font-size: .75rem;
+    color: var(--muted);
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  /* ── Fields ── */
+  .field { margin-bottom: 20px; }
+  .field:last-child { margin-bottom: 0; }
+
+  .field-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 8px;
+  }
+  .req { color: var(--danger); }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="date"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: .9rem;
+    color: var(--text);
+    background: var(--warm);
+    transition: border-color .2s, box-shadow .2s, background .2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(0,90,141,.08);
+  }
+  input::placeholder, textarea::placeholder { color: #b8c8d4; }
+
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 500px) { .field-row { grid-template-columns: 1fr; } }
+
+  /* ── Consent toggles ── */
+  .consent-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .toggle-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 18px;
+    background: var(--warm);
+    border: 1.5px solid var(--stone);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s, box-shadow .2s;
+    user-select: none;
+  }
+  .toggle-card:hover {
+    border-color: var(--blue);
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(0,90,141,.08);
+  }
+  .toggle-card input[type="checkbox"] { display: none; }
+
+  .toggle-track {
+    width: 44px; height: 26px;
+    background: var(--stone);
+    border-radius: 50px;
+    position: relative;
+    flex-shrink: 0;
+    transition: background .25s;
+  }
+  .toggle-track::after {
+    content: '';
+    width: 20px; height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px; left: 3px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.2);
+    transition: transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .toggle-card input:checked ~ .toggle-track { background: var(--blue); }
+  .toggle-card input:checked ~ .toggle-track::after { transform: translateX(18px); }
+
+  .toggle-content { flex: 1; }
+  .toggle-main {
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+    transition: color .2s;
+  }
+  .toggle-card input:checked ~ .toggle-track + .toggle-content .toggle-main { color: var(--blue); }
+  .toggle-hint {
+    font-size: .75rem;
+    color: var(--muted);
+    margin-top: 3px;
+    font-weight: 400;
+  }
+
+  .toggle-card.required-toggle.invalid {
+    border-color: var(--danger);
+    background: #fff5f4;
+  }
+
+  /* ── Consent text box ── */
+  .consent-notice {
+    background: var(--sky-pale);
+    border: 1px solid rgba(77,184,232,.35);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .consent-notice-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+  .consent-notice p {
+    font-size: .8rem;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .consent-notice strong { color: var(--navy); }
+
+  /* ── Signature ── */
+  .signature-wrapper {
+    border: 2px dashed var(--border);
+    border-radius: 12px;
+    background: var(--warm);
+    overflow: hidden;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .signature-wrapper.active {
+    border-style: solid;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(0,90,141,.08);
+  }
+  .signature-wrapper.invalid {
+    border-color: var(--danger);
+    border-style: solid;
+  }
+  .signature-wrapper canvas {
+    display: block;
+    width: 100%;
+    height: 150px;
+    cursor: crosshair;
+    touch-action: none;
+    background: #fff;
+  }
+  .sig-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    border-top: 1px solid var(--stone);
+    background: var(--warm);
+  }
+  .sig-hint {
+    font-size: .75rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sig-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .btn-sig {
+    padding: 6px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--muted);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: .75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-sig:hover { border-color: var(--blue); color: var(--blue); background: var(--sky-pale); }
+  .btn-sig.danger:hover { border-color: var(--danger); color: var(--danger); background: #fff5f4; }
+
+  #sig-upload-preview {
+    display: none;
+    padding: 10px;
+    text-align: center;
+    background: #fff;
+  }
+  #sig-upload-preview img {
+    max-height: 80px;
+    border: 1px solid var(--stone);
+    border-radius: 8px;
+  }
+
+  /* ── Field error ── */
+  .field-error {
+    display: none;
+    font-size: .76rem;
+    color: var(--danger);
+    margin-top: 6px;
+    align-items: center;
+    gap: 5px;
+  }
+  .field-error.show { display: flex; }
+  input.invalid, select.invalid { border-color: var(--danger); }
+
+  /* ── Submit area ── */
+  .submit-area {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: fadeUp .5s .4s ease backwards;
+  }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--blue-mid) 0%, var(--navy) 100%);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 52px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s, opacity .2s;
+    box-shadow: 0 4px 20px rgba(0,90,141,.4), 0 1px 4px rgba(0,90,141,.2);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: .02em;
+    min-width: 240px;
+    justify-content: center;
+  }
+  .btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,90,141,.45);
+  }
+  .btn-submit:active:not(:disabled) { transform: translateY(0); }
+  .btn-submit:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+  .btn-submit .spinner {
+    width: 16px; height: 16px;
+    border: 2.5px solid rgba(255,255,255,.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+    display: none;
+  }
+  .btn-submit.loading .spinner { display: block; }
+  .btn-submit.loading .btn-text { display: none; }
+  .submit-note {
+    font-size: .76rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── Toast ── */
+  #toast-container {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    pointer-events: none;
+  }
+  .toast {
+    background: var(--navy);
+    color: #fff;
+    padding: 11px 22px;
+    border-radius: 50px;
+    font-size: .84rem;
+    font-weight: 600;
+    box-shadow: 0 6px 24px rgba(0,0,0,.25);
+    animation: toastIn .3s ease;
+    pointer-events: auto;
+    max-width: 90vw;
+    text-align: center;
+    backdrop-filter: blur(8px);
+  }
+  .toast.success { background: var(--success); }
+  .toast.error   { background: var(--danger); }
+  .toast.warn    { background: #b45309; }
+  .toast.fade-out { animation: toastOut .4s ease forwards; }
+  @keyframes toastIn  { from { opacity:0; transform:translateY(10px) scale(.96);} to {opacity:1;transform:none;} }
+  @keyframes toastOut { to   { opacity:0; transform:translateY(8px) scale(.96); } }
+
+  /* ── Success ── */
+  #success-screen {
+    display: none;
+    padding: 20px 0 60px;
+    animation: fadeUp .5s ease backwards;
+  }
+  .success-card {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--stone);
+    box-shadow: var(--shadow-lg);
+    padding: 48px 36px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .success-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--mint) 0%, var(--sky) 50%, var(--blue-mid) 100%);
+  }
+  /* Animated checkmark */
+  .success-icon-wrap {
+    position: relative;
+    width: 80px; height: 80px;
+    margin: 0 auto 24px;
+  }
+  .success-icon-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--mint);
+    animation: ringPulse 2s ease-in-out infinite;
+  }
+  .success-icon {
+    position: relative;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2ecc8f 0%, #1a7a4a 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    color: #fff;
+    font-weight: 700;
+    animation: popIn .6s cubic-bezier(.34,1.56,.64,1) backwards;
+    box-shadow: 0 8px 24px rgba(26,122,74,.3);
+  }
+  @keyframes ringPulse {
+    0%, 100% { transform: scale(1); opacity: .5; }
+    50%       { transform: scale(1.18); opacity: .15; }
+  }
+  @keyframes popIn { from { transform:scale(0); opacity:0; } to { transform:scale(1); opacity:1; } }
+
+  .success-tag {
+    display: inline-block;
+    background: var(--mint);
+    color: var(--success);
+    border-radius: 50px;
+    padding: 4px 14px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .success-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: var(--navy);
+    font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .success-card > p {
+    color: var(--muted);
+    font-size: .88rem;
+    line-height: 1.75;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .success-divider {
+    height: 1px;
+    background: var(--stone);
+    margin: 28px 0;
+  }
+  .success-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .success-detail-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--warm);
+    border: 1px solid var(--stone);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .detail-icon { font-size: 1.1rem; flex-shrink: 0; }
+  .detail-label {
+    font-size: .7rem;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 2px;
+  }
+  .detail-value {
+    font-size: .88rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .success-note {
+    font-size: .78rem;
+    color: var(--muted);
+    line-height: 1.65;
+    background: var(--sky-pale);
+    border: 1px solid rgba(77,184,232,.25);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+  .btn-new {
+    background: linear-gradient(135deg, var(--blue-mid) 0%, var(--navy) 100%);
+  }
+  @media (max-width: 600px) {
+    .success-card { padding: 36px 20px 32px; }
+    .success-card h2 { font-size: 1.6rem; }
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .container { padding: 24px 12px 80px; }
+    .section-card { padding: 22px 18px; }
+    .form-header-card { padding: 22px 18px 20px; }
+    .form-header-card h1 { font-size: 1.3rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div id="form-body">
+
+    <!-- ══ Form header card ══ -->
+    <div class="form-header-card">
+      <h1>Acuerdo de Participación</h1>
+      <p>Diligencia el formulario para registrar tu consentimiento en el estudio. Todos los datos serán tratados con estricta confidencialidad.</p>
+      <div class="required-note"><span>*</span> Indica que la pregunta es obligatoria</div>
+    </div>
+
+    <!-- ══ Card 1: Datos ══ -->
+    <div class="section-card">
+      <div class="card-header">
+        <div class="card-icon">👤</div>
+        <div>
+          <div class="card-title">Datos del participante</div>
+          <div class="card-subtitle">Información de contacto e identificación</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Correo electrónico <span class="req">*</span></div>
+        <input type="email" id="f-correo" placeholder="nombre@correounivalle.edu.co" autocomplete="email"
+          oninput="validateCorreoInline(this)">
+        <div class="field-error" id="err-correo">⚠ Ingresa un correo electrónico válido.</div>
+      </div>
+
+      <input type="hidden" id="f-fecha">
+    </div>
+
+    <!-- ══ Card 2: Consentimiento ══ -->
+    <div class="section-card">
+      <div class="card-header">
+        <div class="card-icon">✅</div>
+        <div>
+          <div class="card-title">Consentimiento informado</div>
+          <div class="card-subtitle">Ambas opciones son obligatorias para enviar</div>
+        </div>
+      </div>
+
+      <div class="consent-notice">
+        <div class="consent-notice-icon">ℹ️</div>
+        <p>Al activar las opciones a continuación, confirmas que has leído la información del estudio y aceptas los términos indicados. <strong>Ambas opciones son obligatorias</strong> para poder enviar el formulario.</p>
+      </div>
+
+      <div class="consent-group">
+        <!-- Toggle 1: autorización -->
+        <label class="toggle-card required-toggle" id="toggle-autoriza-card">
+          <input type="checkbox" id="cb-autoriza">
+          <div class="toggle-track"></div>
+          <div class="toggle-content">
+            <div class="toggle-main" id="lbl-autoriza">No autorizo el acuerdo de participación</div>
+            <div class="toggle-hint">Activa para autorizar tu participación en el estudio</div>
+          </div>
+        </label>
+
+        <!-- Toggle 2: encuesta -->
+        <label class="toggle-card" id="toggle-encuesta-card">
+          <input type="checkbox" id="cb-encuesta">
+          <div class="toggle-track"></div>
+          <div class="toggle-content">
+            <div class="toggle-main" id="lbl-encuesta">No acepto participar en la encuesta de investigación</div>
+            <div class="toggle-hint">Activa para aceptar responder la encuesta</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="field-error" id="err-autoriza" style="margin-top:12px;">⚠ Debes activar las dos opciones para poder enviar el formulario.</div>
+    </div>
+
+    <!-- ══ Card 3: Firma ══ -->
+    <div class="section-card">
+      <div class="card-header">
+        <div class="card-icon">✍️</div>
+        <div>
+          <div class="card-title">Firma del participante</div>
+          <div class="card-subtitle">Dibuja tu firma o sube una imagen</div>
+        </div>
+      </div>
+
+      <div class="signature-wrapper" id="sig-area">
+        <canvas id="sig-canvas"></canvas>
+        <div id="sig-upload-preview">
+          <img id="sig-preview-img" src="" alt="Firma cargada">
+        </div>
+        <div class="sig-footer">
+          <div class="sig-hint" id="sig-hint">✍️ Dibuja tu firma aquí</div>
+          <div class="sig-actions">
+            <button type="button" class="btn-sig danger" id="btn-sig-clear">🗑 Borrar</button>
+            <label class="btn-sig" style="cursor:pointer;">
+              📎 Subir imagen
+              <input type="file" id="sig-file-input" accept="image/*" style="display:none;">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="field-error" id="err-firma" style="margin-top:10px;">⚠ La firma es obligatoria.</div>
+    </div>
+
+    <!-- ══ Submit ══ -->
+    <div class="submit-area">
+      <button type="button" class="btn-submit" id="btn-submit">
+        <div class="spinner"></div>
+        <span class="btn-text">Registrar acuerdo →</span>
+      </button>
+      <div class="submit-note">🔒 Tus datos están protegidos y son confidenciales</div>
+    </div>
+
+  </div><!-- /#form-body -->
+
+  <!-- ══ Pantalla de éxito ══ -->
+  <div id="success-screen">
+    <div class="success-card">
+      <div class="success-icon-wrap">
+        <div class="success-icon-ring"></div>
+        <div class="success-icon">✓</div>
+      </div>
+      <div class="success-tag">Formulario enviado</div>
+      <h2>¡Gracias por tu participación!</h2>
+      <p>Tu acuerdo de consentimiento ha sido registrado exitosamente.</p>
+      <div class="success-divider"></div>
+      <div class="success-detail">
+        <div class="success-detail-item">
+          <span class="detail-icon">📅</span>
+          <div>
+            <div class="detail-label">Fecha de registro</div>
+            <div class="detail-value" id="success-fecha"></div>
+          </div>
+        </div>
+        <div class="success-detail-item">
+          <span class="detail-icon">📧</span>
+          <div>
+            <div class="detail-label">Correo registrado</div>
+            <div class="detail-value" id="success-correo"></div>
+          </div>
+        </div>
+      </div>
+      <div class="success-note">
+        Puedes cerrar esta ventana con tranquilidad. Si tienes preguntas sobre el estudio, comunícate con el equipo de investigación.
+      </div>
+      <button type="button" class="btn-submit btn-new" onclick="resetForm()">
+        <span class="btn-text">+ Registrar nuevo acuerdo</span>
+      </button>
+    </div>
+  </div>
+
+</div><!-- /.container -->
+
+<div id="toast-container"></div>
+
+<script>
+// ═══════════════════════════════
+//  CONFIG
+// ═══════════════════════════════
+const GAS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzVzeGoMjRlAMtYqT6XTLHuOJFWAqQwaIEwsRmxqUKR3gqUBnGSaJR0oXDjnLt_wcQd/exec';
+
+function generateUUID() {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0;
+    return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+  });
+}
+
+// ═══════════════════════════════
+//  TOAST
+// ═══════════════════════════════
+function toast(msg, type = 'info', ms = 3500) {
+  const el = document.createElement('div');
+  el.className = `toast${type !== 'info' ? ' ' + type : ''}`;
+  el.textContent = msg;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(() => {
+    el.classList.add('fade-out');
+    el.addEventListener('animationend', () => el.remove());
+  }, ms);
+}
+
+// ═══════════════════════════════
+//  FECHA por defecto = hoy
+// ═══════════════════════════════
+document.getElementById('f-fecha').value = new Date().toISOString().slice(0, 10);
+
+// ═══════════════════════════════
+//  FIRMA — canvas
+// ═══════════════════════════════
+const sigCanvas   = document.getElementById('sig-canvas');
+const sigCtx      = sigCanvas.getContext('2d', { willReadFrequently: true });
+const sigArea     = document.getElementById('sig-area');
+const sigHint     = document.getElementById('sig-hint');
+let sigDrawing    = false;
+let sigLastX = null, sigLastY = null, sigLastTime = null;
+let sigUploaded   = null;
+let sigHasStrokes = false;
+
+(function initCanvas() {
+  const dpr = window.devicePixelRatio || 1;
+  sigCanvas.width  = 176 * dpr;
+  sigCanvas.height = 55  * dpr;
+  sigCtx.scale(dpr, dpr);
+  sigCtx.lineWidth   = 0.9;
+  sigCtx.strokeStyle = 'rgba(30,30,30,1)';
+  sigCtx.lineCap     = 'round';
+  sigCtx.lineJoin    = 'round';
+})();
+
+function _getPos(e) {
+  const rect = sigCanvas.getBoundingClientRect();
+  if (e.touches) {
+    return {
+      x: (e.touches[0].clientX - rect.left) * (sigCanvas.width  / rect.width),
+      y: (e.touches[0].clientY - rect.top)  * (sigCanvas.height / rect.height),
+    };
+  }
+  return {
+    x: (e.clientX - rect.left) * (sigCanvas.width  / rect.width),
+    y: (e.clientY - rect.top)  * (sigCanvas.height / rect.height),
+  };
+}
+
+function startDraw(e) {
+  if (sigUploaded) return;
+  sigDrawing = true;
+  sigArea.classList.add('active');
+  sigCtx.beginPath();
+  const { x, y } = _getPos(e);
+  sigLastX = x; sigLastY = y; sigLastTime = performance.now();
+  sigCtx.moveTo(x, y);
+}
+function drawMove(e) {
+  if (!sigDrawing) return;
+  e.preventDefault();
+  const { x, y } = _getPos(e);
+  const now   = performance.now();
+  const dx    = x - sigLastX, dy = y - sigLastY;
+  const dt    = now - sigLastTime || 1;
+  const speed = Math.sqrt(dx*dx + dy*dy) / dt;
+  sigCtx.lineWidth = Math.max(0.7, Math.min(1.3, 1.3 - speed * 16));
+  sigCtx.lineTo(x, y);
+  sigCtx.stroke();
+  sigLastX = x; sigLastY = y; sigLastTime = now;
+  sigHasStrokes = true;
+  sigHint.textContent = '';
+  clearFieldError('firma');
+}
+function endDraw() { sigDrawing = false; }
+
+sigCanvas.addEventListener('mousedown',  startDraw);
+sigCanvas.addEventListener('mousemove',  drawMove);
+sigCanvas.addEventListener('mouseup',    endDraw);
+sigCanvas.addEventListener('mouseleave', endDraw);
+sigCanvas.addEventListener('touchstart',  startDraw, { passive: false });
+sigCanvas.addEventListener('touchmove',   drawMove,  { passive: false });
+sigCanvas.addEventListener('touchend',    endDraw);
+sigCanvas.addEventListener('touchcancel', endDraw);
+
+document.getElementById('btn-sig-clear').addEventListener('click', () => {
+  const dpr = window.devicePixelRatio || 1;
+  sigCtx.clearRect(0, 0, 176, 55);
+  sigHasStrokes = false;
+  sigUploaded   = null;
+  sigHint.textContent = '✍️ Dibuja tu firma aquí';
+  sigArea.classList.remove('active', 'invalid');
+  document.getElementById('sig-upload-preview').style.display = 'none';
+  document.getElementById('sig-preview-img').src = '';
+  document.getElementById('sig-file-input').value = '';
+});
+
+document.getElementById('sig-file-input').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 3_145_728) { toast('La imagen es demasiado grande (máx 3 MB)', 'error'); return; }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    sigUploaded = ev.target.result;
+    const dpr = window.devicePixelRatio || 1;
+    sigCtx.clearRect(0, 0, sigCanvas.width / dpr, sigCanvas.height / dpr);
+    sigHasStrokes = false;
+    sigHint.textContent = '';
+    sigArea.classList.add('active');
+    document.getElementById('sig-preview-img').src = sigUploaded;
+    document.getElementById('sig-upload-preview').style.display = '';
+    clearFieldError('firma');
+  };
+  reader.readAsDataURL(file);
+});
+
+function getSigBase64() {
+  if (sigUploaded) return sigUploaded;
+  if (!sigHasStrokes) return null;
+  const blank = document.createElement('canvas');
+  blank.width  = sigCanvas.width;
+  blank.height = sigCanvas.height;
+  if (sigCanvas.toDataURL() === blank.toDataURL()) return null;
+  return sigCanvas.toDataURL('image/png');
+}
+
+// ═══════════════════════════════
+//  VALIDACIÓN
+// ═══════════════════════════════
+function showFieldError(id) {
+  const el = document.getElementById(`err-${id}`);
+  if (el) el.classList.add('show');
+  const input = document.getElementById(`f-${id}`);
+  if (input) input.classList?.add('invalid');
+  if (id === 'firma') sigArea.classList.add('invalid');
+  if (id === 'autoriza') document.getElementById('toggle-autoriza-card')?.classList.add('invalid');
+}
+function clearFieldError(id) {
+  const el = document.getElementById(`err-${id}`);
+  if (el) el.classList.remove('show');
+  const input = document.getElementById(`f-${id}`);
+  if (input) input.classList?.remove('invalid');
+  if (id === 'firma') sigArea.classList.remove('invalid');
+  if (id === 'autoriza') document.getElementById('toggle-autoriza-card')?.classList.remove('invalid');
+}
+
+// Inline correo validation
+function validateCorreoInline(input) {
+  const val = input.value.trim();
+  if (val && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+    showFieldError('correo');
+  } else {
+    clearFieldError('correo');
+  }
+}
+
+document.getElementById('cb-autoriza').addEventListener('change', function() {
+  document.getElementById('lbl-autoriza').textContent = this.checked
+    ? 'Sí autorizo el acuerdo de participación'
+    : 'No autorizo el acuerdo de participación';
+  // re-evaluar error solo si ya había sido mostrado
+  const ambos = this.checked && document.getElementById('cb-encuesta').checked;
+  if (ambos) clearFieldError('autoriza');
+});
+document.getElementById('cb-encuesta').addEventListener('change', function() {
+  document.getElementById('lbl-encuesta').textContent = this.checked
+    ? 'Acepto participar en la encuesta de investigación'
+    : 'No acepto participar en la encuesta de investigación';
+  const ambos = this.checked && document.getElementById('cb-autoriza').checked;
+  if (ambos) clearFieldError('autoriza');
+});
+
+// REGLA: los DOS toggles deben estar activos para enviar
+function validate() {
+  let ok = true;
+
+  const correo = document.getElementById('f-correo').value.trim();
+  if (!correo || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) {
+    showFieldError('correo'); ok = false;
+  } else {
+    clearFieldError('correo');
+  }
+
+const autoriza = document.getElementById('cb-autoriza').checked;
+  const encuesta = document.getElementById('cb-encuesta').checked;
+  if (!autoriza || !encuesta) {
+    showFieldError('autoriza'); ok = false;
+  } else {
+    clearFieldError('autoriza');
+  }
+
+  const firma = getSigBase64();
+  if (!firma) { showFieldError('firma'); ok = false; }
+  else clearFieldError('firma');
+
+  return ok;
+}
+
+// ═══════════════════════════════
+//  SAFE JSON HELPER
+// ═══════════════════════════════
+async function safeJson(res) {
+  const text = await res.text();
+  try { return JSON.parse(text); }
+  catch { return { success: false, error: `Respuesta inválida del servidor: ${text.slice(0, 120)}` }; }
+}
+
+// ═══════════════════════════════
+//  ENVÍO
+// ═══════════════════════════════
+document.getElementById('btn-submit').addEventListener('click', async () => {
+  if (!validate()) {
+    toast('Por favor completa los campos obligatorios', 'warn');
+    const firstError = document.querySelector('.field-error.show');
+    if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+  btn.classList.add('loading');
+
+  const firma = getSigBase64();
+  let firmaUrl = '';
+  const idUsuario = generateUUID();
+  const idAcuerdo = generateUUID();
+
+  if (firma) {
+    const [header, b64data] = firma.split(',');
+    const mimeMatch = header.match(/:(.*?);/);
+    const mimeType  = mimeMatch ? mimeMatch[1] : 'image/png';
+    try {
+      const uploadRes = await fetch(GAS_ENDPOINT, {
+        method: 'POST',
+        body: JSON.stringify({
+          action    : 'acuerdo_upload_firma',
+          fileName  : `firma_${idUsuario}_${Date.now()}.png`,
+          mimeType,
+          base64    : b64data,
+          id_usuario: idUsuario,
+        }),
+      });
+      const uploadData = await safeJson(uploadRes);
+      if (uploadData.url) firmaUrl = uploadData.url;
+    } catch(e) {
+      console.warn('No se pudo subir la firma:', e);
+    }
+  }
+
+  const autorizaCb = document.getElementById('cb-autoriza').checked;
+  const encuestaCb = document.getElementById('cb-encuesta').checked;
+
+  const payload = {
+    action: 'acuerdo_insert',
+    rows: [{
+      id_acuerdo                : idAcuerdo,
+      id_usuario                : idUsuario,
+      fecha_acuerdo             : document.getElementById('f-fecha').value,
+      autoriza_acuerdo          : autorizaCb ? 'Sí autorizo' : 'No autorizo',
+      firma_encuestado          : firmaUrl,
+      acepto_participar_encuesta: encuestaCb
+        ? 'Acepto participar en la encuesta de investigación.'
+        : 'No acepto participar en la encuesta de investigación.',
+      escala_asa                : '',
+      escala_morisky            : '',
+      correo_usuario            : document.getElementById('f-correo').value.trim(),
+      estado_acuerdo            : 'PENDIENTE',
+    }]
+  };
+
+  try {
+    const res   = await fetch(GAS_ENDPOINT, { method: 'POST', body: JSON.stringify(payload) });
+    const data  = await safeJson(res);
+
+    // El GAS devuelve {success:true} pero a veces el redirect de Apps Script
+    // altera el status HTTP. Si no hay un error explícito, mostramos éxito.
+    if (!data.error) {
+      // Poblar datos en la pantalla de éxito
+      const fechaHoy = new Date().toLocaleDateString('es-CO', { year:'numeric', month:'long', day:'numeric' });
+      document.getElementById('success-fecha').textContent  = fechaHoy;
+      document.getElementById('success-correo').textContent = document.getElementById('f-correo').value.trim();
+      document.getElementById('form-body').style.display       = 'none';
+      document.getElementById('success-screen').style.display  = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      toast(data.error || 'Ocurrió un error al guardar el acuerdo.', 'error', 5000);
+    }
+  } catch (err) {
+    console.error(err);
+    toast('Error de conexión. Verifica tu internet e intenta de nuevo.', 'error', 5000);
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+  }
+});
+
+// ═══════════════════════════════
+//  RESET
+// ═══════════════════════════════
+function resetForm() {
+  document.getElementById('f-correo').value      = '';
+  document.getElementById('f-fecha').value       = new Date().toISOString().slice(0, 10);
+  document.getElementById('cb-autoriza').checked  = false;
+  document.getElementById('cb-encuesta').checked  = false;
+  document.getElementById('lbl-autoriza').textContent = 'No autorizo el acuerdo de participación';
+  document.getElementById('lbl-encuesta').textContent = 'No acepto participar en la encuesta de investigación';
+
+  const dpr = window.devicePixelRatio || 1;
+  sigCtx.clearRect(0, 0, sigCanvas.width / dpr, sigCanvas.height / dpr);
+  sigHasStrokes = false;
+  sigUploaded   = null;
+  sigHint.textContent = '✍️ Dibuja tu firma aquí';
+  sigArea.classList.remove('active', 'invalid');
+  document.getElementById('sig-upload-preview').style.display = 'none';
+  document.getElementById('sig-file-input').value = '';
+
+  document.querySelectorAll('.field-error.show').forEach(el => el.classList.remove('show'));
+  document.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+
+  document.getElementById('success-screen').style.display = 'none';
+  document.getElementById('form-body').style.display      = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
